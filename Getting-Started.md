@@ -166,7 +166,7 @@ Go to [http://localhost:9090](http://localhost:9090)
 
 ### Run Pulsar Reporting UI on Docker
 Please follow the setup steps to run Pulsar Reporting UI docker  [Docker setup steps]
-(https://github.corp.ebay.com/Tracking/data-analytics-api/wiki/Getting-Started#start-steps)
+(Getting-Started#start-steps)
 
 ### Build from source and run locally
 Please ensure you already downloaded and installed the latest [node](https://nodejs.org/en/download/releases/) (which includes npm), bower and grunt.
