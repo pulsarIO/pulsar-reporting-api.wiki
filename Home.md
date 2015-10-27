@@ -33,7 +33,7 @@ From bottom to top,
 
 * [**Getting Started**](Getting Started) to get started and acquainted with Pulsar Reporting.
 * [**Pulsar Reporting UI User Guide**](Pulsar Reporting UI User Guide) to get a deep understanding on the UI framework usage.
-* [**Pulsar Reporting API User Guide**](Pulsar Reporting API User Guide) to get a deep understanding on the Pulsar Reporting API usage.
+* [**Pulsar Reporting API User Guide**](../pulsar-reporting-ui/wiki) to get a deep understanding on the Pulsar Reporting API usage.
 
 # Key Contributors
 
