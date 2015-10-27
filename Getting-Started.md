@@ -5,8 +5,8 @@ We assume you already have a working Pulsar Pipeline and data is flowing to Kafk
 # Pulsar Reporting components
 
 Pulsar Reporting is composed of three major components:
-* [Pulsar Reporting API](../../data-analytics-api):Provides an abstract data access layer on top of metric stores. Supports both SQL and structured JSON queries.
-* [Pulsar Reporting UI](../../pr-framework): Gets the data from the Pulsar Reporting API, builds different charts and displays them in the browser.
+* [Pulsar Reporting API](../../pulsar-reporting-api):Provides an abstract data access layer on top of metric stores. Supports both SQL and structured JSON queries.
+* [Pulsar Reporting UI](../../pulsar-reporting-ui): Gets the data from the Pulsar Reporting API, builds different charts and displays them in the browser.
 * [Druid Kafka Extension]: Optional Druid Kafka extension to replace the Druid Kafka firehore and avoid Kafka rebalance issues.
 
 # Deployment
