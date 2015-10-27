@@ -8,7 +8,7 @@ Pulsar Reporting Framework provides a rich set of charting widgets and a visual 
 
 * Real-time reports with automatic refresh
 * Visual reporting editor
-* Rich charting widgets: line, bar, histogram, pie, stack, geo maps, datatable, etc’
+* Rich charting widgets: line, bar, histogram, pie, stack, datatable, etc
 * Analytics API supporting both SQL and structured JSON queries
 * Dynamic data source management
 * Security and permission
@@ -38,8 +38,9 @@ From bottom to top,
 # Key Contributors
 
 * Tony Ng
-* Ken Wang
+* Nemo Chen
 * Zhiyi Liu
+* Ken Wang
 * Rincon Miguel
 * Qinhua Xing
 * Xin Xu
@@ -48,14 +49,13 @@ From bottom to top,
 * Rick Tao
 
 # Acknowledgments
-* Nemo Chen
+
 * Sharad Murthy
 * Xinglang Wang
-* Grace Li
 * Lisa Li
+* Grace Li
 * Fiona Wang
 * Dror Engel
-* Victor Li
 * Edward Jan
 * Jiahong Han
 

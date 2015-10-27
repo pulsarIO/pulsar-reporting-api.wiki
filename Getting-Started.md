@@ -33,14 +33,17 @@ We assume you already have the Pulsar Pipeline up and run. So you have a running
 If you don't like the shared approach, you can choose to have separated Zookeeper instances to manager Druid also.
 
 All the docker components:
-   ```
-   Component  |    Docker Image Name |      Docker Container Name             
-    Druid          pulsario-druid            pulsarioDruid                       
-    Hadoop         pulsario-hadoop           pulsarioHadoop                                            
-    Memcached      pulsario-memcached        pulsarioMemcached                           
-    PulsarAPI      pulsario-tomcat           pulsarioTomcat                      
-   ```
-   
+
+|Component|Docker Image Name|Docker Container Name|
+|---|---|---|
+|Druid|pulsario-druid|pulsarioDruid|                       
+|Hadoop|pulsario-hadoop|pulsarioHadoop|                                            
+|Memcached|pulsario-memcached|pulsarioMemcached|                           
+|Pulsar Reporting API|pulsario-reportingapi|pulsarioReportingapi|     
+|Pulsar Reporting UI|pulsario-reportingui|pulsarioReportingui|    
+
+Note: The druid docker is single node mode, and need > 2h warm up time for data ingestion(This is a limitation from druid, need to wait for the first successful handler-over to get druid metadata from druid broker nodes).              
+
 ## Usage
 ###  Start Sequence 
    ```
@@ -48,14 +51,15 @@ All the docker components:
    2. Hadoop
    3. Druid
    4. Pulsar Reporting API
+   5. Pulsar Reporting UI
    ```
    
-###  For each docker componet
-  1. Download the repo
+###  Start Steps
+  1. Download the repo [docker scripts] (https://github.corp.ebay.com/Yellowstone/PulsarIOReport)
   
   2. Enter the workspace of the component
    ```
-   cd PulsarIOReport/dockers/{componentName}_docker
+   cd PulsarIOReport/dockers/<componentName>
    ```
   
   3. Build Image
@@ -65,8 +69,8 @@ All the docker components:
 
   4. Run Container
  
-  {pulsarioZookeeper IP} represents the IP of the host which is used to run Zookeeper docker
-  {pulsarioKafka IP} represents the IP of the host which is used to run Kafka broker docker
+  <pulsarioZookeeper IP> represents the IP of the host which is used to run Pulsar pipeline Zookeeper docker
+  <pulsarioKafka IP> represents the IP of the host which is used to run Pulsar pipeline Kafka broker docker
   
   1) Memcached
    ```
@@ -80,12 +84,16 @@ All the docker components:
    
   3) Druid
    ```
-   ./shell {pulsarioDruid IP} {pulsarioMemcached IP} {pulsarioHadoop IP} {pulsarioKafka IP} {pulsarioZookeeper IP}
+   ./shell <pulsarioDruid IP> <pulsarioMemcached IP> <pulsarioHadoop IP> <pulsarioKafka IP> <pulsarioZookeeper IP>
    ```
 
   4) Pulsar Reporting API
    ```
-   ./shell {pulsarioDruid IP} {pulsarioMemcached IP}
+   ./shell <pulsarioDruid IP> <pulsarioMemcached IP>
+   ```
+  5) Pulsar Reporting UI
+   ```
+   ./shell <pulsarioReportingapi IP>
    ```
    
    
@@ -93,26 +101,39 @@ All the docker components:
 
 ###  Druid Docker
 
-   1. Check the web console:  http://(pulsarioDruid IP):8081
-   
-   2. Issuing a query on druid broker node:
+Check the web console:  
    ```
-   curl -XPOST -H'Content-type: application/json' "http://(pulsarioDruid IP):8084/druid/v2/?pretty" -d'{"queryType":"timeBoundary","dataSource":"pulsar_event"}'
+http://<pulsarioDruid IP>:8081
+   ``` 
+Issuing a query on druid realtime node:
+
    ```
+curl -XPOST -H'Content-type: application/json' "http://<pulsarioDruid IP>:8084/druid/v2/?pretty" -d'{"queryType":"timeBoundary","dataSource":"pulsar_event"}'
+   ``` 
+
 
 
 ###  Hadoop Docker
-     Check the web console: http://(pulsarioHadoop IP):50070/explorer.html#/druid
-     
+  Check the web console: 
+
+   ```
+http://<pulsarioHadoop IP>:50070/explorer.html#/druid
+   ```     
+
 ###  API Docker
   Add a new datasource with query, for example:
    ```
-   curl --user admin:test -XPOST -H'Content-type: application/json' "http://(pulsarioTomcat IP):8080/prapi/v2/datasources" -d'{"displayName":"datasource1", "type":"druid","endpoint":"http://(Druid Host IP):8082/druid/v2/","comment":"testComment","properties":"{}"}'
+curl --user admin:test -XPOST -H'Content-type: application/json' "http://<pulsarioTomcat IP>:8080/prapi/v2/datasources" -d'{"displayName":"datasource1", "type":"druid","endpoint":"http://<Druid Host IP>:8082/druid/v2/","comment":"testComment","properties":"{}"}'
    ```
    
    Send Query by API, for example:
    ```
-   curl --user admin:test -XPOST -H'Content-type: application/json' "http://(pulsarioTomcat IP):8080/prapi/v2/sql/datasource1" -d'{"sql":"select count(count) as row, _dd_d from pulsarevent group by _dd_d","intervals":"2015-10-12 00:00:00/2015-10-14 00:00:00","granularity":"all"}'
+curl --user admin:test -XPOST -H'Content-type: application/json' "http://<pulsarioTomcat IP>:8080/prapi/v2/sql/trackingdruid" -d'{"sql":"select count(count) as row, browserfamily from pulsar_event group by _dd_d","intervals":"2015-XX-XX 00:00:00/2015-XX-XX 00:00:00","granularity":"all"}'
+   ``` 
+###  UI Docker
+   ```
+Go to   http://<pulsarioReportingui IP>:9090
+Login by default account  (username:admin, password:test)
    ``` 
 
 
@@ -128,12 +149,12 @@ The downloaded zip file contains the current latest Pulsar Reporting UI build an
 Extract the zip to any folder you want to run the Reporting UI from. 
 You need to configure the Pulsar Reporting API endpoint before you start the application:
 ```
-cd .../pulsar-reporting-ui-bundle/app/src/ui/
+cd .../pulsar-reporting-ui-bundle/
 ```
-Update endpoint in _app.js_ file.
+Update endpoint in _config-bundle.json_ file.
 ```
 ...
-prApiProvider.url(<API_Server>); // Update your endpoint
+  "apiUrl": "http://<pulsarioReportingapi>/prapi/v2", // Update your endpoint
 ...
 ```
 Start server
@@ -141,9 +162,38 @@ Start server
 cd .../pulsar-reporting-ui-bundle
 node server.dist.js
 ```
-Go to [http://localhost:9191](http://localhost:9191)
+Go to [http://localhost:9090](http://localhost:9090)
 
 ### Run Pulsar Reporting UI on Docker
-
+Please follow the setup steps to run Pulsar Reporting UI docker  [Docker setup steps]
+(https://github.corp.ebay.com/Tracking/data-analytics-api/wiki/Getting-Started#start-steps)
 
 ### Build from source and run locally
+Please ensure you already downloaded and installed the latest [node](https://nodejs.org/en/download/releases/) (which includes npm), bower and grunt.
+
+You can manual download or clone source code form [github](https://github.corp.ebay.com/Tracking/pr-framework/tree/0.2.0)
+
+* Install plugin and download bower dependency
+```
+cd .../pulsar-reporting-ui
+npm install
+bower install
+```
+
+* Configuration endpoint
+```
+cd .../pulsar-reporting-ui/app/
+```
+Update endpoint in _config-bundle.json_ file.
+```
+...
+  "apiUrl": "http://<pulsarioReportingapi>/prapi/v2", // Update your endpoint
+...
+```
+
+* Start server
+```
+cd .../pulsar-reporting-ui/server
+node server.js
+```
+Go to [http://localhost:9191](http://localhost:9191)

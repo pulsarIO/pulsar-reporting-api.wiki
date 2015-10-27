@@ -1,6 +1,13 @@
 Welcome to the Pulsar Query API User Guide! You will learn all about how to use Pulsar Query API to power your data visualization. The API layers between the metric stores and visualization and provides interactive analytic queries with Rest/SQL manner. The current version of the API is v2.
 
-Pulsar Query API is designed to provide a standard way to connect to different metric stores, The current supported metric store is Druid. We will add support for other metric stores like Apache Kylin later.
+Pulsar Query API is designed to provide a standard way to connect to different metric stores. The current supported metric store is Druid. We will add support for other metric stores like Apache Kylin later.
+If you are new to Druid, please go to [druid.io](http://druid.io/) to get more info.
+
+# PreConfig
+under
+pulsarquery-service\src\main\resources\
+
+Please copy the pulsar-config.properties file to your ${user.home} directory and configure the parameters like "pulsarquery.db.url" and "pulsarquery.memcached.hosts" correctly. 
 
 # DataSource Setup
 Pulsar Query supports both static datasources and dynamic datasources. You can preconfigure the API to connect to metric stores with properties files or add new data sources dynamically with DataSource management API. 
@@ -39,7 +46,7 @@ intervals|String|Pattern: "yyyy-MM-dd HH:mm:ss/yyyy-MM-dd HH:mm:ss" (startTime/e
 |granularity|String|The time range you want to roll up the data by. Simple type Supported values are: all, second, minute, five_minute, fifteen_minute, thirty_minute, hour, day, week, month. "all" means the data is rolled up by the time range marked by startTime and endTime. ISO8601 Duration Refer to http://en.wikipedia.org/wiki/ISO_8601#Durations for the possible values. The format is P[n]Y[n]M[n]DT[n]H[n]M[n]S. Examples: P1D = 1 day, P3M = 3 months, PT8H = 8 hours, P3DT2H5M = 3 days 2 hours 5 minutes|Yes|
 
 
-Currently, there are some restrictions in term of the SELECT statements can do. There must have an Aggregation column for SELECT. The FROM table can only be pulsar_session or pulsar_event now.
+Currently, there are some restrictions in term of the SELECT statements can do. There must be an Aggregation column for SELECT. The FROM table can only be pulsar_session or pulsar_event now.
 
 |**Payload**|
 ----------
@@ -83,7 +90,17 @@ Endpoint: http://<API_Server>/prapi/v2/sql
 SELECT count(session) sessions,country, trafficSource FROM datasourceName.pulsar_session WHERE site=0 and country='usa' GROUP BY country, trafficSource ORDER BY count(session) ASC limit 20
 ```
 
-If you do not specify any data source name in the SQL or path, it's default to query Pulsar HOLAP.
+If you do not specify any data source name in the SQL or path, it's default to query the data source "trackingdruid" which is preconfigured in Pulsar HOLAP:
+
+[pulsarholp-config.xml](../blob/opensource/pulsarquery-service/src/main/resources/simple/pulsarholp-config.xml)
+
+You can also debug the query to take a closer look at the raw queries
+generated to query the metric store, the query time spent, whether it's from cache or not.
+To debug the query, you just need to add param "?debug" to the query path:
+
+```
+Endpoint: http://<API_Server>/prapi/v2/sql?debug
+```
 
 ## Structured JSON API
 Pulsar Reporting JSON API supports querying predefined metrics in a restful way. Those predefined metrics are some
@@ -219,7 +236,7 @@ Endpoint: http://<API_Server>/prapi/v2/sql
 |**Show the metadata from a table**|
 ----------
 ```
-{"sql":"desc <datasourcename.table>"}
+{"sql":"desc <datasourcename.tablename>"}
 ```
 
 |**Show the dimensions from a table**|
@@ -350,8 +367,8 @@ Right types are defined as:
 
 # Administrator API
 
-The Administrator API is used to manage the user created datasources, user created dashboard, permissions, etc
-
+The Administrator API is used to manage the user created datasources, user created dashboards, permissions, etc
+currently all the data are store in in-memeroy db derby, If you want to change to mySQL or other RDBMS, Please first initialized db in advance. refer to pulsarquery-admin/src/main/resources/mysql.sql. and add dependencies in pom.xml. 
 Defult User and password: admin/test
 
 headers:
@@ -422,7 +439,7 @@ Method:  PUT
 
 
 
-d)	Delete one datasource
+d)	Delete a datasource
 ```
 Endpoint: http://<API_Server>/prapi/v2/datasources/{datasourceName}
 ```
@@ -495,7 +512,7 @@ Method:  PUT
 
 
 
-d)	Delete one dashboard
+d)	Delete a dashboard
 ```
 Endpoint: http://<API_Server>/prapi/v2/dashboards/{dashboardName}
 ```
@@ -603,7 +620,7 @@ Method:  POST
 
 
 
-b)	Delete one user from group
+b)	Delete a user from a group
 ```
 Endpoint: http://<API_Server>/prapi/v2/groups/{groupName}/users/{userName}
 ```
@@ -672,7 +689,7 @@ Method:  POST
 
 
 
-b)	Delete one rights from group
+b)	Delete a right from a group
 ```
 Endpoint: http://<API_Server>/prapi/v2/groups/{groupName}/rights/{rightName}
 ```
@@ -683,7 +700,7 @@ Method:  DELETE
 
 
 
-c)	Delete rights from a group
+c)	Batch delete rights from a group
 ```
 Endpoint: http://<API_Server>/prapi/v2/groups/{groupName}/rights?batch=rightName1,rightName2
 ```
@@ -802,3 +819,7 @@ Method:  GET
 
 |**NO Payload**|
 ----------
+
+# Timezone settings
+
+All the start time, end time, daily break down are by MST timezone(GMT-7).
