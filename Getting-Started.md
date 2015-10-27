@@ -171,7 +171,7 @@ Please follow the setup steps to run Pulsar Reporting UI docker  [Docker setup s
 ### Build from source and run locally
 Please ensure you already downloaded and installed the latest [node](https://nodejs.org/en/download/releases/) (which includes npm), bower and grunt.
 
-You can manual download or clone source code form [github](https://github.corp.ebay.com/Tracking/pr-framework/tree/0.2.0)
+You can manual download or clone source code form [github](../../pulsar-reporting-ui)
 
 * Install plugin and download bower dependency
 ```
