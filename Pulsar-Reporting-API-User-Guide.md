@@ -92,7 +92,7 @@ SELECT count(session) sessions,country, trafficSource FROM datasourceName.pulsar
 
 If you do not specify any data source name in the SQL or path, it's default to query the data source "trackingdruid" which is preconfigured in Pulsar HOLAP:
 
-[pulsarholp-config.xml](../blob/opensource/pulsarquery-service/src/main/resources/simple/pulsarholp-config.xml)
+[pulsarholp-config.xml](../pulsarquery-service/src/main/resources/simple/pulsarholp-config.xml)
 
 You can also debug the query to take a closer look at the raw queries
 generated to query the metric store, the query time spent, whether it's from cache or not.
@@ -106,7 +106,7 @@ Endpoint: http://<API_Server>/prapi/v2/sql?debug
 Pulsar Reporting JSON API supports querying predefined metrics in a restful way. Those predefined metrics are some
 common analytic metrics as Google Analytics defined, like activeusers, pageviews, sessions etc.
 The definition of those metrics and aggregation methods are pre-configured in XML file:
-[restmetric-config.xml](../blob/opensource/pulsarquery-service/src/main/resources/simple/restmetric-config.xml)
+[restmetric-config.xml](../pulsarquery-service/src/main/resources/simple/restmetric-config.xml)
 
 * The metric "activeusers" is used to measure "Number of Visitors".
 * The metric "pageviews" is used to measure "Number of Clicks".
