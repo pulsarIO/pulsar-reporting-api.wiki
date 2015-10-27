@@ -55,7 +55,7 @@ Note: The druid docker is single node mode, and need > 2h warm up time for data 
    ```
    
 ###  Start Steps
-  1. Download the repo [docker scripts] (https://github.corp.ebay.com/Yellowstone/PulsarIOReport)
+  1. Download the repo [docker scripts] (../../docker-files)
   
   2. Enter the workspace of the component
    ```
