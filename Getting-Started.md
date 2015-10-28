@@ -143,7 +143,7 @@ There are several ways to get the UI framework up and running. The supported bro
 
 ### Run Pulsar Reporting UI locally
 
-You can download pre-build binary from Pulsar.IO site: [pulsar-reporting-ui-bundle](https://github.corp.ebay.com/Tracking/pr-framework/raw/dev/pulsar-reporting-ui-bundle.zip)
+You can download pre-build binary from Pulsar.IO site: [pulsar-reporting-ui-bundle](/pulsarIO/pulsar-reporting-ui/raw/gh-pages/pulsar-reporting-ui-bundle.zip)
 
 The downloaded zip file contains the current latest Pulsar Reporting UI build and all its dependencies.
 Extract the zip to any folder you want to run the Reporting UI from. 
