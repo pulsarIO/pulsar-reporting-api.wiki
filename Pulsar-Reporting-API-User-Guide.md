@@ -156,7 +156,7 @@ Endpoint: http://<API_Server>/prapi/v2/core
 {
   "metrics": [ "activeusers" ],
   "dimensions": [ "devicefamily" ],
-  "filter": "country=usa",
+  "filter": "country='usa'",
   "startTime": "2015-06-01 08:00:00",
   "endTime": "2015-06-02 09:00:00",
   "granularity": "day"
@@ -167,7 +167,7 @@ Endpoint: http://<API_Server>/prapi/v2/core
 {
   "metrics": [ "pageviews" ],
   "dimensions": [ "trafficsource" ],
-  "filter": "country=usa",
+  "filter": "country='usa'",
   "startTime": "2015-06-01 08:00:00",
   "endTime": "2015-06-02 09:00:00",
   "granularity": "day"
