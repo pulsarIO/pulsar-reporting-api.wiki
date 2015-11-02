@@ -1,31 +1,26 @@
 # Overview
 
-Welcome to the Pulsar Reporting WiKi page!  Pulsar Reporting Framework is an open-source, extensible data visualization and reporting framework for Pulsar.  Designed for business intelligence on big data, Pulsar Reporting Framework provides the capability to create reports that give data experts and analysts real-time insights into their data.
+Welcome to the Pulsar Reporting WiKi page!  Pulsar Reporting Framework is an open-source, extensible data visualization and reporting framework designed to provide real-time insights for Pulsar Pipeline.It provides a rich set of charting widgets and a visual reporting editor for user to easily create reports.  It has a robust data query engine that can be extended to support many different types of data sources.  With Pulsar Reporting Framework, user can quickly create multi-dimensional and interactive reports with drill-down and slice-and-dice capabilities.
 
-Pulsar Reporting Framework provides a rich set of charting widgets and a visual reporting editor for user to easily create reports.  It has a robust data query engine which is open to many different types of data stores such as Druid.  With Pulsar Reporting Framework, user can quickly create multi-dimensional and interactive reports with drill-down and slice-and-dice capabilities.
 
 # Features
 
-* Real-time reports with automatic refresh
-* Visual reporting editor
-* Rich charting widgets: line, bar, histogram, pie, stack, datatable, etc
-* Analytics API supporting both SQL and structured JSON queries
-* Dynamic data source management
-* Security and permission
-* Druid Kafka extension
-* AngularJS based UI framework, easy to integrate and extend
-* Bootstrap based responsive design
+* Near real-time reports - Building reports based on near real-time data that auto-refresh at certain interval
+* Visual reporting editor  - Generating reports without writing any code
+* Rich charting widgets - Line, bar, histogram, pie, stack, datatable, etc.
+* Reporting API supporting both SQL and structured JSON queries - Querying data with human-friendly SQL or programming-friendly structured JSON
+* Dynamic data source management - No downtime for adding or removing data sources 
+* Security and permission - Authentication and access control management
+* Druid Kafka extension - Ingesting real-time data from Kafka into Druid
+* AngularJS based Hierarchical UI framework - Easily adding and extending reports
+* Bootstrap based responsive design - Looking great on different sizes of screens
 
 # Why Pulsar Reporting Framework
 
-Pulsar Reporting Framework complements Pulsar, an open-source, real-time analytics platform and stream processing framework. Pulsar generates huge amount of data and visualization is the best way to provide intuitive and meaningful insights into those data.  However, building dashboards and reports for big data from scratch is cumbersome and error-prone.  Pulsar Reporting Framework solves these problems by hiding the complex data processing and UI coding behind the scene, and allows user to create reports easily and quickly.
+Pulsar Reporting Framework complements Pulsar, an open-source, real-time analytics platform and stream processing framework. Pulsar generates huge amount of data and visualization is the best way to provide intuitive and meaningful insights into those data.  However, building dashboards and reports for big data from scratch is cumbersome and error-prone.  Pulsar Reporting Framework allows user to create reports easily and quickly without requiring complex data processing and UI logic.
 
 # Architecture
-From bottom to top,
-* Pulsar pipeline feeds real-time data into Kafka and the data is ingested into Druid.
-* Pulsar Query Engine provides an abstract layer to access the data. Based on the time range of user query, it can be configured to retrieve data from Druid for real-time and near real-time query and from MOLAP for historical query.
-* Pulsar Query Engine provides a RESTful interface which supports SQL and structured JSON queries.  
-* Pulsar Data Visualization gets the data from the RESTful interface, builds different charts and displays them in the browser.
+The raw events and session events from Pulsar Pipeline are flowing to Kafka using Pulsar Kafka channel.  Then the Druid cluster ingests the raw events and sessions from Kafka topics into two tables, one for sessions and one for events.  Both tables are indexed in one second granularity to enable realtime reporting capability.  Pulsar Reporting API provides an abstract layer to access the tables, and the Reporting UI gets the data from the API to build different charts.
 
 ![](./wiki/images/pulsarreportingarch.jpg)
 
