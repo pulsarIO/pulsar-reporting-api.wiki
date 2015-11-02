@@ -1,6 +1,8 @@
 # Overview
 
-Welcome to the Pulsar Reporting WiKi page!  Pulsar Reporting Framework is an open-source, extensible data visualization and reporting framework designed to provide real-time insights for Pulsar Pipeline.It provides a rich set of charting widgets and a visual reporting editor for user to easily create reports.  It has a robust data query engine that can be extended to support many different types of data sources.  With Pulsar Reporting Framework, user can quickly create multi-dimensional and interactive reports with drill-down and slice-and-dice capabilities.
+Welcome to the Pulsar Reporting WiKi page!  
+
+Pulsar Reporting Framework is an open-source, extensible data visualization and reporting framework designed to provide real-time insights for Pulsar Pipeline.It provides a rich set of charting widgets and a visual reporting editor for user to easily create reports.  It has a robust data query engine that can be extended to support many different types of data sources.  With Pulsar Reporting Framework, user can quickly create multi-dimensional and interactive reports with drill-down and slice-and-dice capabilities.
 
 
 # Features
