@@ -51,9 +51,10 @@ Currently, there are some restrictions in term of the SELECT statements can do. 
 |**Payload**|
 ----------
 ```
-{ "sql" : "SELECT (count(session) - sum(rv)) * 1.0 / count(session) newSessionRate, sum(sessionDuration) * 1000 totalSessionDurations, count(session) sessions, sum(pageCt) * 1.0 /count(session) avgPages, sum(sessionDuration) * 1000.0 /count(session) avgDuration, count(session) - sum(rv) newUsers, sum(sessionDuration) totalSessions, sum(pageCt) totalPages, sum(rv) retvisit, country, trafficSource FROM pulsar_session WHERE site=0 and country='usa' GROUP BY country, trafficSource ORDER BY sum(pageCt) ASC limit 20",
-"intervals": "2015-03-11 03:00:32/2015-03-18 01:00:32",
+{ "sql" : "SELECT (count(session) - sum(retvisitor)) * 1.0 / count(session) newSessionRate, sum(sessionDuration) * 1000 totalSessionDurations, count(session) sessions, sum(sessionDuration) totalSessions, sum(totalpagect) totalPages, country, trafficSource FROM pulsar_session WHERE site=0 and country='usa' GROUP BY country, trafficSource ORDER BY sum(totalpagect) ASC limit 20",
+"intervals": "2015-10-11 03:00:32/2015-10-18 01:00:32",
 "granularity": "day"}
+
 ```
 
  Supported SQL Syntax:
