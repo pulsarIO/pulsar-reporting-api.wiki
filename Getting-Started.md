@@ -59,7 +59,7 @@ Note: The druid docker is single node mode, and need > 2h warm up time for data 
   
   2. Enter the workspace of the component
    ```
-   cd PulsarIOReport/dockers/<componentName>
+   cd docker-files/pulsarReporting/<componentName>
    ```
   
   3. Build Image
@@ -69,8 +69,9 @@ Note: The druid docker is single node mode, and need > 2h warm up time for data 
 
   4. Run Container
  
-  <pulsarioZookeeper IP> represents the IP of the host which is used to run Pulsar pipeline Zookeeper docker
-  <pulsarioKafka IP> represents the IP of the host which is used to run Pulsar pipeline Kafka broker docker
+  "pulsarioZookeeper IP" represents the IP of the host which is used to run Pulsar pipeline Zookeeper docker
+ 
+ "pulsarioKafka IP" represents the IP of the host which is used to run Pulsar pipeline Kafka broker docker
   
   1) Memcached
    ```
